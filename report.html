@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="tds-maze" content="tds-745c3d29e7">
+  <title>Regional Sales Report</title>
+  <style>
+    :root{--bg:#f6f3ef;--card:#fff;--ink:#242424;--muted:#6f6a64;--accent:#7b5c70}
+    *{box-sizing:border-box}
+    body{margin:0;padding:32px;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+    main{max-width:760px;margin:auto;padding:32px;background:var(--card);border-radius:18px;box-shadow:0 8px 30px #0000000f}
+    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+    h1{margin:.25em 0 .2em;font-size:clamp(2rem,6vw,3.5rem);line-height:1.1}
+    p{color:var(--muted)}
+    table{width:100%;border-collapse:collapse;margin-top:24px}
+    th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #e8e2dd}
+    th{color:var(--muted);font-size:.9rem}
+    td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+    tbody tr:first-child td{font-weight:700;color:var(--accent)}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Sales analysis</div>
+    <h1>Revenue by region</h1>
+    <p>Sales revenue is quantity multiplied by price, summed across each region. The table is ordered from highest to lowest revenue.</p>
+    <table>
+      <thead><tr><th>Region</th><th>Revenue</th></tr></thead>
+      <tbody>
+        <tr><td>East</td><td>1406</td></tr>
+        <tr><td>North</td><td>884</td></tr>
+        <tr><td>South</td><td>587</td></tr>
+        <tr><td>West</td><td>337</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
