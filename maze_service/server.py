@@ -1,5 +1,5 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import json,os,math
+import json,os,math,hmac
 
 def total(data):
  if not isinstance(data,dict) or not isinstance(data.get('items'),list):raise ValueError('items must be a list')
@@ -18,6 +18,10 @@ class Handler(BaseHTTPRequestHandler):
   if self.path.split('?')[0] == '/verify': self.reply(200,{'code':'svc-04e94fead5'})
   else:self.reply(404,{'error':'not_found'})
  def do_POST(self):
+  if self.path.split('?')[0]=='/total' and not hmac.compare_digest(self.headers.get('X-Api-Key',''),os.environ.get('MAZE_API_KEY','')):
+   return self.reply(401,{'error':'unauthorized'})
+  if self.path.split('?')[0]=='/total' and not os.environ.get('MAZE_API_KEY'):
+   return self.reply(401,{'error':'unauthorized'})
   try:
    length=int(self.headers.get('Content-Length','0'))
    if not 0<=length<=1048576:raise ValueError('invalid body size')
