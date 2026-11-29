@@ -1,18 +1,20 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json,os,math,hmac,threading
+from decimal import Decimal,ROUND_HALF_UP
 ORDERS={}
 LOCK=threading.RLock()
 
 def total(data):
  if not isinstance(data,dict) or not isinstance(data.get('items'),list):raise ValueError('items must be a list')
- result=0
+ result=Decimal(0)
  for item in data['items']:
   if not isinstance(item,dict):raise ValueError('invalid item')
   qty=item.get('qty');price=item.get('price')
   if isinstance(qty,bool) or not isinstance(qty,(int,float)) or not math.isfinite(qty) or qty<1 or qty!=int(qty):raise ValueError('qty must be a positive whole number')
   if isinstance(price,bool) or not isinstance(price,(int,float)) or not math.isfinite(price) or price<0:raise ValueError('price must be nonnegative')
-  result+=(0 if item.get('sku')=='ketchup' else price)*int(qty)
- return result+(20 if data['items'] else 0)
+  result+=(Decimal(0) if item.get('sku')=='ketchup' else Decimal(str(price)))*int(qty)
+ if data.get('coupon')=='ROE92':result*=Decimal('0.75')
+ return int((result+(20 if data['items'] else 0)).quantize(Decimal(1),rounding=ROUND_HALF_UP))
 
 def reject_constant(s):raise ValueError('invalid JSON constant')
 class Handler(BaseHTTPRequestHandler):
